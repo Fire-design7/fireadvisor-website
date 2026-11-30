@@ -105,8 +105,9 @@ export default async function PrivacyPolicyPage({
             <p>
               Отделно от формата, при изрично съгласие от ваша страна (вижте
               банера за бисквитки) използваме Google Analytics (Google Ireland
-              Limited) за анонимизирана статистика на посещенията. Google
-              Analytics не се задейства, ако не изберете &bdquo;Приемам&ldquo;.
+              Limited) за анонимизирана статистика на посещенията. Ако не
+              изберете &bdquo;Приемам&ldquo;, Google Analytics не поставя
+              бисквитки и работи само в ограничен режим без бисквитки.
               Подробности вижте в нашите{" "}
               <Link href="/cookies-policy">Условия за ползване на бисквитки</Link>.
             </p>
@@ -212,8 +213,9 @@ export default async function PrivacyPolicyPage({
             <p>
               Separately from the form, with your explicit consent (see the
               cookie banner) we use Google Analytics (Google Ireland Limited)
-              for anonymized visit statistics. Google Analytics does not run
-              unless you select &ldquo;Accept&rdquo;. See our{" "}
+              for anonymized visit statistics. Unless you select
+              &ldquo;Accept&rdquo;, Google Analytics sets no cookies and only
+              runs in a restricted, cookieless mode. See our{" "}
               <Link href="/cookies-policy">Cookie Policy</Link> for details.
             </p>
 

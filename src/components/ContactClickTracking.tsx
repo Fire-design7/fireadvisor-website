@@ -12,8 +12,8 @@ type Gtag = (...args: unknown[]) => void;
 //
 // Privacy: only the contact method and the page path are sent — never the
 // link itself, since tel:/wa.me/viber: links contain a phone number.
-// Consent: gtag only exists after the visitor has accepted analytics cookies;
-// without it the click is simply not reported.
+// Consent: gtag runs in Consent Mode v2. Without "Приемам" the event goes out
+// as a cookieless ping that Google only uses for aggregate modelling.
 
 const CONTACT_LINKS: { prefix: string; event: string; method: string }[] = [
   { prefix: "tel:", event: "phone_click", method: "phone" },

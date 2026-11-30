@@ -92,12 +92,23 @@ export default async function CookiesPolicyPage({
             <p>
               Сайтът използва <strong>Google Analytics</strong> за анонимизирана
               статистика на посещенията (кои страници се разглеждат, откъде
-              идват посетителите), но <strong>само след като изрично
-              се съгласите</strong> чрез банера, който се показва при първо
-              посещение. Ако не изберете &bdquo;Приемам&ldquo; или изберете
-              &bdquo;Само необходими&ldquo;, бисквитките на Google Analytics
-              изобщо не се поставят. Можете да промените избора си по всяко
-              време, като изчистите бисквитките на браузъра си за този сайт.
+              идват посетителите). Бисквитките на Google Analytics се
+              поставят <strong>само след като изрично се съгласите</strong>{" "}
+              чрез банера, който се показва при първо посещение.
+            </p>
+
+            <p>
+              Използваме режима за съгласие на Google (Consent Mode). Докато
+              не изберете &bdquo;Приемам&ldquo;, или ако изберете &bdquo;Само
+              необходими&ldquo;, етикетът на Google работи в ограничен режим:
+              не поставя и не чете бисквитки и не използва идентификатор на
+              вашето устройство. В този режим към Google се изпращат само
+              технически сигнали без бисквитки (например коя страница е
+              отворена, по кое време, вида на браузъра и състоянието на
+              съгласието ви), които Google използва обобщено, за да оценява
+              статистически броя посещения и запитвания. Можете да промените
+              избора си по всяко време, като изчистите бисквитките и данните
+              на браузъра си за този сайт.
             </p>
 
             <p>
@@ -163,12 +174,22 @@ export default async function CookiesPolicyPage({
             <p>
               The site uses <strong>Google Analytics</strong> for anonymized
               visit statistics (which pages are viewed, where visitors come
-              from), but <strong>only after you explicitly consent</strong>{" "}
-              via the banner shown on your first visit. If you don't select
-              &ldquo;Accept&rdquo;, or select &ldquo;Necessary only&rdquo;,
-              Google Analytics cookies are never set at all. You can change
-              your choice at any time by clearing this site's cookies in
-              your browser.
+              from). Google Analytics cookies are set{" "}
+              <strong>only after you explicitly consent</strong> via the
+              banner shown on your first visit.
+            </p>
+
+            <p>
+              We use Google&rsquo;s Consent Mode. Until you select
+              &ldquo;Accept&rdquo;, or if you select &ldquo;Necessary
+              only&rdquo;, the Google tag runs in a restricted mode: it does
+              not set or read cookies and does not use an identifier for your
+              device. In this mode only cookieless technical signals are sent
+              to Google (for example which page was opened, when, the browser
+              type and your consent status), which Google uses in aggregate
+              to estimate the number of visits and inquiries. You can change
+              your choice at any time by clearing this site&rsquo;s cookies
+              and site data in your browser.
             </p>
 
             <p>

@@ -10,9 +10,9 @@ type Gtag = (...args: unknown[]) => void;
 // 2xx response). The flag is cleared before sending, so a reload, a back
 // navigation or a direct visit to the page doesn't count a second lead.
 //
-// gtag only exists after the visitor has accepted analytics cookies, and the
-// script loads asynchronously — so wait briefly for it instead of dropping
-// the event on a slow load.
+// gtag is defined by an afterInteractive script (Consent Mode v2: without
+// consent the event is a cookieless ping), so it may not exist yet when this
+// effect runs — wait briefly for it instead of dropping the event.
 export function LeadConversion() {
   useEffect(() => {
     const lead = consumeInquirySent();

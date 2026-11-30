@@ -54,7 +54,7 @@ Resend е избран вместо Mailgun, защото не изисква к
 
 ## 4. Настройка на Google Analytics (по избор)
 
-Сайтът има вграден банер за съгласие с бисквитки — Google Analytics **никога не се задейства**, преди посетителят да натисне "Приемам". Ако не искате анализ на трафика засега, просто оставете тази стъпка празна — банерът така или иначе се показва (за да е ясно какви строго необходими бисквитки има), но самият Analytics няма да се зарежда без стойност тук.
+Сайтът има вграден банер за съгласие с бисквитки — Google Analytics работи с Consent Mode v2 и **не поставя бисквитки**, преди посетителят да натисне "Приемам" (дотогава изпраща само сигнали без бисквитки). Ако не искате анализ на трафика засега, просто оставете тази стъпка празна — банерът така или иначе се показва (за да е ясно какви строго необходими бисквитки има), но самият Analytics няма да се зарежда без стойност тук.
 
 1. Отидете на [analytics.google.com](https://analytics.google.com) → създайте акаунт и Property за `fireadvisor.eu`.
 2. **Admin → Data Streams** → добавете Web stream с URL `https://fireadvisor.eu`.
@@ -120,4 +120,4 @@ Resend е избран вместо Mailgun, защото не изисква к
 - Формата за запитване праща към `src/app/api/inquiries/route.ts`, който пише в Supabase (`supabase/schema.sql`) и праща имейли през Resend (`src/lib/email.ts`)
 - 301 redirect-и от стария сайт (`/about`, `/services`, `/contact`, `/blog-2`, `/archives/:id`) са в `next.config.ts`
 - `src/app/sitemap.ts` и `src/app/robots.ts` генерират SEO файловете автоматично
-- Google Analytics (`src/components/GoogleAnalytics.tsx`) се зарежда само след съгласие от банера (`src/components/CookieConsent.tsx`), пазено в `localStorage` под ключ `cookie-consent`
+- Google Analytics (`src/components/GoogleAnalytics.tsx`) работи с Consent Mode v2: зарежда се винаги, но всичко е „denied“ (без бисквитки) до „Приемам“ в банера (`src/components/CookieConsent.tsx`); изборът се пази в `localStorage` под ключ `cookie-consent`
