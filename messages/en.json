@@ -182,7 +182,11 @@
     "midCtaText": "Describe your facility in a few words — we'll tell you what's required in your case.",
     "nextStep1": "We receive your inquiry",
     "nextStep2": "We get in touch to clarify the details",
-    "nextStep3": "We send you a proposal"
+    "nextStep3": "We send you a proposal",
+    "timelineOffer": "Quote within 24 hours",
+    "timelineDelivery": "Done within 5 working days*",
+    "timelineNote": "*for a standard facility, after a site visit and once we have the required documents",
+    "timelineForm": "Quote within 24 hours · done within 5 working days after the site visit and documents"
   },
   "sectors": {
     "hubTitle": "Sectors",

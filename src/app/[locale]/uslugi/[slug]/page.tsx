@@ -22,6 +22,10 @@ const sectionScope: Record<string, string> = {
   poddrazhka: "maintenance",
 };
 
+// Services with a confirmed turnaround: quote within 24 h, done within 5
+// working days after the site visit and documents.
+const TIMELINE_SLUGS = new Set(["evakuatsionni-shemi", "pozharno-dosie"]);
+
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
@@ -70,6 +74,9 @@ export default async function ServiceDetailPage({
     viber: tCommon("viber"),
   };
   const whatsappMessage = t("whatsappMessage", { service: content.title });
+  // Turnaround the owner confirmed for these two services only — the same
+  // promise the ads make, so the landing page has to show it too.
+  const showTimeline = TIMELINE_SLUGS.has(service.slug);
   // Same facts as the homepage "why us" block — nothing new is claimed here.
   const trustPoints = [
     { title: tHome("whyUsLicensedTitle"), text: tHome("whyUsLicensedText") },
@@ -166,6 +173,19 @@ export default async function ServiceDetailPage({
             </li>
           ))}
         </ul>
+        {showTimeline && (
+          <div className="mt-4">
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-white">
+              {[t("timelineOffer"), t("timelineDelivery")].map((item) => (
+                <li key={item} className="flex items-center gap-1.5">
+                  <span aria-hidden className="text-amber-400">✓</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-1.5 text-xs text-slate-400">{t("timelineNote")}</p>
+          </div>
+        )}
       </PageHero>
 
       <Container className="grid gap-12 py-16 lg:grid-cols-3">
@@ -334,6 +354,9 @@ export default async function ServiceDetailPage({
               {t("formTitle", { service: content.title })}
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">{t("formText")}</p>
+            {showTimeline && (
+              <p className="mt-2 text-sm font-semibold text-amber-800">{t("timelineForm")}</p>
+            )}
             <ol className="mt-5 grid gap-3 sm:grid-cols-3">
               {[t("nextStep1"), t("nextStep2"), t("nextStep3")].map((step, i) => (
                 <li key={i} className="flex gap-2.5 text-sm leading-snug text-slate-700">
