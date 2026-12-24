@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
+import type { ComponentProps } from "react";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import remarkGfm from "remark-gfm";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/Container";
 import { PageHero } from "@/components/PageHero";
@@ -13,6 +15,7 @@ import { EscapeRouteSigns, ArrowMistake } from "@/components/EscapeRouteSigns";
 import { SafetyColours } from "@/components/SafetyColours";
 import { ProtectaProducts } from "@/components/ProtectaProducts";
 import { LuminaireMap, LightingTimeline } from "@/components/LightingDiagrams";
+import { ArticleCta } from "@/components/ArticleCta";
 import { BlogCard } from "@/components/BlogCard";
 import { Link } from "@/i18n/navigation";
 import { getAllPostSlugs, getPost, getRelatedPosts } from "@/lib/blog";
@@ -20,6 +23,15 @@ import { siteConfig } from "@/content/site-config";
 import { pageSocial } from "@/lib/seo";
 import { routing, type Locale } from "@/i18n/routing";
 import type { Metadata } from "next";
+
+// Wide tables scroll inside their own box instead of stretching the page.
+function ArticleTable(props: ComponentProps<"table">) {
+  return (
+    <div className="overflow-x-auto">
+      <table {...props} />
+    </div>
+  );
+}
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
@@ -93,6 +105,7 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   const t = await getTranslations("blog");
+  const tCommon = await getTranslations("common");
   const related = getRelatedPosts(locale, slug, post.tags);
   const base = locale === "en" ? `${siteConfig.url}/en` : siteConfig.url;
   const url = `${base}/blog/${slug}`;
@@ -180,8 +193,18 @@ export default async function BlogPostPage({
         </p>
 
         <article className="prose prose-slate mt-4 max-w-3xl">
-          <MDXRemote source={post.content} components={{ BlogFigure, FireSignsGrid, LiftSymbols, SafetyColours, DirectiveSymbols, EscapeRouteSigns, ArrowMistake, LuminaireMap, LightingTimeline, ProtectaProducts }} />
+          <MDXRemote source={post.content} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} components={{ table: ArticleTable, BlogFigure, FireSignsGrid, LiftSymbols, SafetyColours, DirectiveSymbols, EscapeRouteSigns, ArrowMistake, LuminaireMap, LightingTimeline, ProtectaProducts }} />
         </article>
+
+        <ArticleCta
+          labels={{
+            title: t("ctaTitle"),
+            text: t("ctaText"),
+            inquiry: tCommon("sendInquiry"),
+            call: tCommon("call"),
+          }}
+          service={post.service}
+        />
 
         {post.faq.length > 0 && (
           <section className="mt-14 max-w-3xl">

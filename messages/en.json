@@ -228,7 +228,9 @@
     "published": "Published",
     "updated": "Updated",
     "faqTitle": "Frequently Asked Questions",
-    "relatedTitle": "Related articles"
+    "relatedTitle": "Related articles",
+    "ctaTitle": "A question about your site?",
+    "ctaText": "Briefly describe the site and what you need. We will tell you what is required in your case."
   },
   "contact": {
     "title": "Contact",

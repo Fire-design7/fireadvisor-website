@@ -21,7 +21,9 @@ export const config = {
   // seminar is excluded too — it's a standalone static landing page living
   // outside the [locale] tree (src/app/seminar/route.ts), so it must not be
   // rewritten under /bg or /en like normal site content.
+  //
+  // downloads/ holds real files (public/downloads), not localized pages.
   matcher: [
-    "/((?!api|_next|_vercel|seminar|robots\\.txt|llms\\.txt|sitemap\\.xml|manifest\\.webmanifest|.*\\.(?:png|jpg|jpeg|gif|svg|ico|webp|css|js|mjs|woff|woff2|ttf|map)$).*)",
+    "/((?!api|_next|_vercel|seminar|downloads/|robots\\.txt|llms\\.txt|sitemap\\.xml|manifest\\.webmanifest|.*\\.(?:png|jpg|jpeg|gif|svg|ico|webp|css|js|mjs|woff|woff2|ttf|map)$).*)",
   ],
 };

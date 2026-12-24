@@ -29,6 +29,7 @@
 
 - [Схема и план за евакуация по Наредба 647](https://fireadvisor.eu/blog/shemi-za-evakuatsia)
 - [Пожарно досие](https://fireadvisor.eu/blog/pozharno-dosie)
+- [Дневник за пожарозащитните врати](https://fireadvisor.eu/blog/dnevnik-pozharozashtitni-vrati): кога е задължителен, 16-те проверки и образец за печат
 - [Пожарна безопасност за нов обект](https://fireadvisor.eu/blog/pozharna-bezopasnost-nov-obekt)
 - [Поддръжка на пожароизвестителна система](https://fireadvisor.eu/blog/poddrazhka-na-pozharoizvestyavane)
 - [Как работи пожароизвестителната система](https://fireadvisor.eu/blog/pozharoizvestyavane)

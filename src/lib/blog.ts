@@ -20,6 +20,8 @@ export interface BlogPostMeta {
   image?: string;
   imageAlt?: string;
   tags: string[];
+  // Service slug pre-selected in the inquiry form from the closing block.
+  service?: string;
   faq: BlogFaqItem[];
 }
 
@@ -64,6 +66,7 @@ export function getPost(locale: Locale, slug: string): BlogPost | null {
     image: data.image ?? coverFor(locale, slug),
     imageAlt: data.imageAlt ?? data.title ?? slug,
     tags: data.tags ?? [],
+    service: data.service,
     faq: Array.isArray(data.faq) ? data.faq : [],
     content,
   };
