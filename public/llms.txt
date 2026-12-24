@@ -34,6 +34,7 @@
 - [Поддръжка на пожароизвестителна система](https://fireadvisor.eu/blog/poddrazhka-na-pozharoizvestyavane)
 - [Как работи пожароизвестителната система](https://fireadvisor.eu/blog/pozharoizvestyavane)
 - [Евакуационно осветление](https://fireadvisor.eu/blog/evakuatsionno-osvetlenie)
+- [Протокол за проверка на евакуационното осветление](https://fireadvisor.eu/blog/protokol-evakuatsionno-osvetlenie): как се прави проверката и образец за печат
 - [Знаци по пътя за евакуация](https://fireadvisor.eu/blog/znaci-po-patya-za-evakuatsia)
 - [Противопожарни знаци по ISO 7010](https://fireadvisor.eu/blog/protivopozharni-znaci-iso-7010)
 - [Пасивна пожарна защита](https://fireadvisor.eu/blog/pasivna-pozharna-zashtita)
