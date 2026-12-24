@@ -5,11 +5,13 @@ import { PageHero } from "@/components/PageHero";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { BlogFigure } from "@/components/BlogFigure";
+import { BlogCard } from "@/components/BlogCard";
 import { QuoteForm } from "@/components/QuoteForm";
 import { DirectContactButtons } from "@/components/DirectContactButtons";
 import { Link } from "@/i18n/navigation";
 import { services, getServiceBySlug } from "@/content/services";
 import { siteConfig } from "@/content/site-config";
+import { getPostsForService } from "@/lib/blog";
 import { pageAlternates, pageSocial, searchMetaFor } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 import type { Metadata } from "next";
@@ -25,6 +27,20 @@ const sectionScope: Record<string, string> = {
 // Services with a confirmed turnaround: quote within 24 h, done within 5
 // working days after the site visit and documents.
 const TIMELINE_SLUGS = new Set(["evakuatsionni-shemi", "pozharno-dosie"]);
+
+// Services people usually need together with this one. Without an entry the
+// page falls back to the main services.
+const relatedServices: Record<string, string[]> = {
+  "evakuatsionni-shemi": ["pozharno-dosie", "evakuatsionno-osvetlenie", "odit-i-pregled"],
+  "pozharno-dosie": ["evakuatsionni-shemi", "podarzhka-i-kontrol", "odit-i-pregled"],
+  pozharoizvestyavane: ["gasitelni-instalatsii", "chast-pozharna-bezopasnost", "pozharno-dosie"],
+  "konsultatsii-po-pozharna-bezopasnost": ["pozharno-dosie", "evakuatsionni-shemi", "pozharoizvestyavane"],
+  "chast-pozharna-bezopasnost": ["pregled-na-proekti", "pozharoizvestyavane", "vsodt"],
+  vsodt: ["chast-pozharna-bezopasnost", "gasitelni-instalatsii", "pozharoizvestyavane"],
+  "gasitelni-instalatsii": ["pozharoizvestyavane", "vsodt", "chast-pozharna-bezopasnost"],
+  "evakuatsionno-osvetlenie": ["evakuatsionni-shemi", "chast-pozharna-bezopasnost", "pozharno-dosie"],
+};
+const DEFAULT_RELATED = ["evakuatsionni-shemi", "pozharno-dosie", "pozharoizvestyavane"];
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -68,6 +84,11 @@ export default async function ServiceDetailPage({
   const content = service[locale];
   const faqs = service.faqs.map((f) => f[locale]);
   const base = locale === "en" ? `${siteConfig.url}/en` : siteConfig.url;
+  const articles = getPostsForService(locale, slug);
+  const related = (relatedServices[slug] ?? DEFAULT_RELATED)
+    .filter((s) => s !== slug)
+    .map((s) => getServiceBySlug(s))
+    .filter((s) => s !== undefined);
   const contactLabels = {
     call: tCommon("call"),
     whatsapp: tCommon("whatsapp"),
@@ -226,6 +247,33 @@ export default async function ServiceDetailPage({
             <p className="mt-3 text-base leading-relaxed text-slate-700">{content.whenNeeded}</p>
           </div>
 
+          {content.requirements && (
+            <div className="mt-10">
+              <h2 className="text-lg font-bold text-slate-900">{content.requirements.title}</h2>
+              <p className="mt-3 text-sm leading-relaxed text-slate-700">{content.requirements.intro}</p>
+              <table className="mt-3 w-full border-collapse text-left text-sm">
+                <thead>
+                  <tr className="border-b-2 border-slate-300">
+                    {content.requirements.head.map((h) => (
+                      <th key={h} scope="col" className="py-2 pr-4 font-semibold text-slate-900">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {content.requirements.rows.map(([label, value]) => (
+                    <tr key={label} className="border-b border-slate-200 align-top">
+                      <th scope="row" className="py-2 pr-4 font-medium text-slate-900">{label}</th>
+                      <td className="py-2 text-slate-700">{value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">{content.requirements.note}</p>
+            </div>
+          )}
+
           {content.sections && (
             <div className="mt-10 space-y-6">
               <h2 className="text-lg font-bold text-slate-900">{t("whatIncludesTitle")}</h2>
@@ -295,6 +343,21 @@ export default async function ServiceDetailPage({
               </ul>
             </div>
           </div>
+
+          {content.priceFactors && (
+            <div className="mt-10">
+              <h2 className="text-lg font-bold text-slate-900">{t("priceTitle")}</h2>
+              <p className="mt-3 text-sm leading-relaxed text-slate-700">{t("priceText")}</p>
+              <ul className="mt-3 space-y-2">
+                {content.priceFactors.map((item) => (
+                  <li key={item} className="flex gap-2 text-sm leading-relaxed text-slate-700">
+                    <span aria-hidden className="mt-0.5 text-amber-600">&rarr;</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <div className="mt-10 flex flex-col gap-4 rounded-2xl bg-amber-50 p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -376,6 +439,32 @@ export default async function ServiceDetailPage({
                 <DirectContactButtons labels={contactLabels} message={whatsappMessage} />
               </div>
             </div>
+          </section>
+
+          {/* Below the form on purpose: reading on must not come before asking. */}
+          {articles.length > 0 && (
+            <section className="mt-14">
+              <h2 className="text-xl font-bold text-slate-900">{t("articlesTitle")}</h2>
+              <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                {articles.map((post) => (
+                  <BlogCard key={post.slug} post={post} headingLevel="h3" />
+                ))}
+              </div>
+            </section>
+          )}
+
+          <section className="mt-12">
+            <h2 className="text-xl font-bold text-slate-900">{t("relatedTitle")}</h2>
+            <ul className="mt-4 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+              {related.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/uslugi/${s.slug}`} className="block p-5 hover:bg-amber-50">
+                    <span className="font-semibold text-slate-900">{s[locale].title}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-slate-600">{s[locale].short}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
 
           <Link

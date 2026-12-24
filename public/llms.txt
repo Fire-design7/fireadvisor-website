@@ -32,6 +32,7 @@
 - [Дневник за пожарозащитните врати](https://fireadvisor.eu/blog/dnevnik-pozharozashtitni-vrati): кога е задължителен, 16-те проверки и образец за печат
 - [Пожарна безопасност за нов обект](https://fireadvisor.eu/blog/pozharna-bezopasnost-nov-obekt)
 - [Поддръжка на пожароизвестителна система](https://fireadvisor.eu/blog/poddrazhka-na-pozharoizvestyavane)
+- [Кога е задължителна пожароизвестителна система](https://fireadvisor.eu/blog/koga-e-zadalzhitelna-pozharoizvestitelna-sistema): таблица по вид обект и площ, по Наредба № Iз-1971
 - [Как работи пожароизвестителната система](https://fireadvisor.eu/blog/pozharoizvestyavane)
 - [Евакуационно осветление](https://fireadvisor.eu/blog/evakuatsionno-osvetlenie)
 - [Протокол за проверка на евакуационното осветление](https://fireadvisor.eu/blog/protokol-evakuatsionno-osvetlenie): как се прави проверката и образец за печат

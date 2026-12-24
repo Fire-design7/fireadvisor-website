@@ -86,8 +86,17 @@ export function getAllPosts(locale: Locale): BlogPostMeta[] {
       image: post.image,
       imageAlt: post.imageAlt,
       tags: post.tags,
+      service: post.service,
       faq: post.faq,
     }));
+}
+
+// Articles that lead to a given service, for the block on its page. The link
+// goes both ways: every article already closes with a link to its service.
+export function getPostsForService(locale: Locale, service: string, limit = 3): BlogPostMeta[] {
+  return getAllPosts(locale)
+    .filter((p) => p.service === service)
+    .slice(0, limit);
 }
 
 // Other posts ranked by how many tags they share with this one — used for the

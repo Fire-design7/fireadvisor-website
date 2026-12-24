@@ -26,6 +26,10 @@ interface ServiceContent {
   sections?: ServiceSection[];
   process: string[];
   infoNeeded: string[];
+  // What the regulation requires, as a short table (e.g. area thresholds).
+  requirements?: { title: string; intro: string; head: [string, string]; rows: [string, string][]; note: string };
+  // What the quote depends on. No amounts: prices are given per building.
+  priceFactors?: string[];
 }
 
 export interface ServiceImage {
@@ -129,7 +133,28 @@ export const services: Service[] = [
         "Имате изградена система, която трябва да се поддържа",
         "Не сте сигурни дали обектът ви изисква пожароизвестяване",
       ],
-      whenNeeded: "Необходима е за повечето обществени, търговски и производствени сгради, както и навсякъде, където част „Пожарна безопасност“ го изисква.",
+      whenNeeded: "Дали е задължителна, зависи от предназначението и площта на обекта — праговете са в приложение № 1 към Наредба № Iз-1971.",
+      requirements: {
+        title: "Кога е задължителна пожароизвестителна система",
+        intro: "Най-честите случаи по приложение № 1 към Наредба № Iз-1971:",
+        head: ["Вид обект", "Кога се изисква"],
+        rows: [
+          ["Магазини и търговски центрове", "над 500 кв. м"],
+          ["Офиси и административни сгради", "над 500 кв. м"],
+          ["Ресторанти и заведения", "над 500 кв. м (в подземен етаж — над 300 кв. м)"],
+          ["Складове за горими материали", "над 500 кв. м (в подземен етаж — над 250 кв. м)"],
+          ["Автосервизи", "над 500 кв. м"],
+          ["Хотели, болници", "навсякъде, без санитарно-хигиенните помещения"],
+        ],
+        note: "Площта се смята между пожарозащитните прегради. Таблицата е съкратена — за вашия обект може да важи и друга точка.",
+      },
+      priceFactors: [
+        "Площта, броят на етажите и височината на помещенията",
+        "Видът на системата — конвенционална или адресируема",
+        "Броят на датчиците, ръчните бутони и сирените",
+        "Дали има проект или трябва да се изготви",
+        "Дали обектът е в строеж, в ремонт или вече работи",
+      ],
       whatIncludes: [
         "Проект на пожароизвестителната система",
         "Изграждане на системата",
@@ -191,7 +216,28 @@ export const services: Service[] = [
         "You have an existing system that needs maintenance",
         "You're not sure whether your building requires a fire alarm system",
       ],
-      whenNeeded: "Required for most public, commercial and industrial buildings, and wherever the Fire Safety section calls for it.",
+      whenNeeded: "Whether it is mandatory depends on the use and area of the building — the thresholds are in Annex 1 to Regulation № Iз-1971.",
+      requirements: {
+        title: "When a fire alarm system is mandatory",
+        intro: "The most common cases under Annex 1 to Regulation № Iз-1971:",
+        head: ["Building type", "When required"],
+        rows: [
+          ["Shops and shopping centres", "above 500 sq. m"],
+          ["Offices and administrative buildings", "above 500 sq. m"],
+          ["Restaurants", "above 500 sq. m (below ground — above 300 sq. m)"],
+          ["Warehouses for combustible materials", "above 500 sq. m (below ground — above 250 sq. m)"],
+          ["Car repair shops", "above 500 sq. m"],
+          ["Hotels, hospitals", "throughout, except sanitary rooms"],
+        ],
+        note: "Area is measured between fire-rated separations. The table is abridged — another item may also apply to your building.",
+      },
+      priceFactors: [
+        "The area, number of floors and ceiling height",
+        "The type of system — conventional or addressable",
+        "The number of detectors, manual call points and sirens",
+        "Whether a design exists or has to be prepared",
+        "Whether the building is under construction, being renovated or already operating",
+      ],
       whatIncludes: [
         "Fire alarm system design",
         "System installation",
@@ -267,11 +313,11 @@ export const services: Service[] = [
       {
         bg: {
           q: "Колко често трябва да се тества пожароизвестителна система по закон?",
-          a: "Периодичността зависи от типа обект и системата, но обичайно се изисква поне годишна проверка от лицензиран екип, а за някои обекти — по-често.",
+          a: "Наредба № 8121з-647 (чл. 22) изисква поддръжката да следва инструкциите на производителя и СД CEN/TS 54-14, а обслужването да се извършва от фирма с разрешение. Документите за последната година се пазят на обекта. От 29.06.2025 г. се води и дневник на системата (чл. 13б).",
         },
         en: {
           q: "How often does a fire detection system need to be tested by law?",
-          a: "The frequency depends on the building type and system, but at minimum an annual inspection by a licensed team is typically required — more often for certain facilities.",
+          a: "Regulation № 8121з-647 (Art. 22) requires maintenance to follow the manufacturer's instructions and SD CEN/TS 54-14, carried out by a company holding a permit. The records for the past year are kept on site. Since 29 June 2025 a system logbook is also required (Art. 13b).",
         },
       },
     ],
@@ -378,6 +424,13 @@ export const services: Service[] = [
         "Предстои ви проверка от органите по пожарна безопасност",
       ],
       whenNeeded: "Необходимо е за всеки действащ обект — хотел, магазин, офис, производство — независимо дали е нов, или вече работи от години без организирана документация.",
+      priceFactors: [
+        "Видът на обекта и дейността в него",
+        "Площта, броят на етажите и на работещите",
+        "Какви документи вече имате и дали са актуални",
+        "Дали в обекта има пожароизвестяване, пожарогасене или други системи",
+        "Дали ви трябват и схеми за евакуация",
+      ],
       whatIncludes: [
         "Вътрешни правила за пожарна безопасност",
         "Заповеди за отговорни лица и реда при пожар",
@@ -407,6 +460,13 @@ export const services: Service[] = [
         "You have an inspection by the fire safety authorities coming up",
       ],
       whenNeeded: "Required for every operating facility — hotel, shop, office, production site — whether it's brand new or has been running for years without organized documentation.",
+      priceFactors: [
+        "The type of facility and its activity",
+        "The area, number of floors and number of staff",
+        "Which documents you already have and whether they are current",
+        "Whether the facility has fire alarm, extinguishing or other systems",
+        "Whether you also need evacuation plans",
+      ],
       whatIncludes: [
         "Internal fire safety rules",
         "Orders naming responsible persons and the fire procedure",
@@ -692,7 +752,26 @@ export const services: Service[] = [
         "Предстои ви проверка и искате схемите да са наред",
       ],
       body: "Изготвяме индивидуални схеми (планове) за евакуация за вашия обект — ясно обозначени пътища и изходи, поставени на подходящи места съгласно нормативните изисквания и спецификата на сградата. Схемата за евакуация е графичната част на плана за евакуация по Наредба № 8121з-647 — изготвяме нея. В практиката двете понятия често се ползват като синоними.",
-      whenNeeded: "Необходими са за всеки обект с достъп на клиенти или персонал — хотели, магазини, офиси, производство — и често се търсят самостоятелно, без пълен проект.",
+      whenNeeded: "За хотели, детски и здравни заведения, училища и зали се изискват независимо от броя на хората. За магазини и ресторанти — когато в обекта има над 50 души едновременно. За офиси, производства и складове — когато има поне едно помещение за над 50 души. Може да ги поръчате самостоятелно, без пълен проект.",
+      requirements: {
+        title: "Какво трябва да съдържа евакуационната схема",
+        intro: "Основните изисквания по Наредба № 8121з-647:",
+        head: ["Елемент", "Изискване"],
+        rows: [
+          ["Формат", "не по-малък от A3 (A4 само на вратата на стая за настаняване)"],
+          ["Съдържание", "помещения, врати, пътища и изходи, противопожарно оборудване, сборен пункт, легенда"],
+          ["Ориентация", "знак „Мястото, където се намирате“ според точката на поставяне"],
+          ["Височина на поставяне", "от 1,4 до 2 м до най-високата част на схемата"],
+          ["Език", "и на английски, когато в сградата пребивават чужденци, например в хотел"],
+        ],
+        note: "Евакуационна схема, схема за евакуация и евакуационен план в практиката често се използват като синоними.",
+      },
+      priceFactors: [
+        "Броят на етажите и на различните схеми",
+        "Площта и сложността на разпределението",
+        "Дали имате чертеж на обекта и в какъв вид е той",
+        "Дали схемите трябва да са и на английски",
+      ],
       whatIncludes: [
         "Индивидуална схема на евакуация за всеки етаж/помещение",
         "Ясно означени пътища, изходи и събирателни пунктове",
@@ -721,7 +800,13 @@ export const services: Service[] = [
         "You have an inspection coming up and want the plans in order",
       ],
       body: "We create individual evacuation plans for your building — clearly marked routes and exits, placed according to regulatory requirements and the specifics of the building. The evacuation scheme is the graphic part of the evacuation plan under Regulation № 8121з-647 — that is what we prepare.",
-      whenNeeded: "Required for any facility with customer or staff access — hotels, shops, offices, production sites — and often requested on its own, without a full design project.",
+      whenNeeded: "Hotels, childcare and healthcare facilities, schools and halls need them regardless of the number of people. Shops and restaurants need them when over 50 people are present at once. Offices, production sites and warehouses need them when at least one room holds over 50 people. You can order them on their own, without a full design project.",
+      priceFactors: [
+        "The number of floors and of different plans",
+        "The area and complexity of the layout",
+        "Whether you have a drawing of the building, and in what form",
+        "Whether the plans are also needed in English",
+      ],
       whatIncludes: [
         "An individual evacuation plan for each floor/room",
         "Clearly marked routes, exits and assembly points",
