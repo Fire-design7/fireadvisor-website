@@ -66,6 +66,9 @@ export const ATTRIBUTION_KEYS = [
   "utm_term",
   "utm_content",
   "gclid",
+  // Google sends these instead of gclid for some iOS clicks.
+  "gbraid",
+  "wbraid",
 ] as const;
 
 // --- Contact validation (same rules in the browser and on the server) ---

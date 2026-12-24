@@ -70,7 +70,6 @@
     "statYearsLabel": "years of experience",
     "statServicesLabel": "fire safety services",
     "statSectorsLabel": "sectors served",
-    "testimonialsTitle": "What Our Clients Say",
     "quickMatchTitle": "What kind of building do you need to protect?",
     "quickMatchSubtitle": "Pick one with a single click — see exactly what you need, instantly.",
     "quickMatchMore": "See more about this sector",
@@ -280,7 +279,7 @@
     "backHome": "Back to homepage"
   },
   "cookieConsent": {
-    "text": "We use analytics cookies (Google Analytics) only with your consent. Strictly necessary cookies for the site to function stay active regardless. More in our",
+    "text": "With your consent, we use cookies for analytics and advertising (Google Analytics and Google Ads). More in our",
     "linkText": "Cookie Policy",
     "accept": "Accept",
     "decline": "Necessary only"

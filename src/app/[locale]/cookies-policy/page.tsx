@@ -56,8 +56,8 @@ export default async function CookiesPolicyPage({
                   <td className="p-3">Строго необходима, сесийна</td>
                 </tr>
                 <tr>
-                  <td className="p-3 font-mono text-xs">cookie-consent</td>
-                  <td className="p-3">Запомня избора ви за/против аналитични бисквитки, за да не ви питаме отново</td>
+                  <td className="p-3 font-mono text-xs">cookie-consent-v2</td>
+                  <td className="p-3">Запомня избора ви за/против аналитични и рекламни бисквитки, за да не ви питаме отново</td>
                   <td className="p-3">Строго необходима, до 12 месеца</td>
                 </tr>
                 <tr>
@@ -65,13 +65,18 @@ export default async function CookiesPolicyPage({
                   <td className="p-3">Google Analytics — анонимизирана статистика за посещенията (кои страници, откъде идват посетителите)</td>
                   <td className="p-3">Изисква съгласие, до 24 месеца</td>
                 </tr>
+                <tr>
+                  <td className="p-3 font-mono text-xs">_gcl_*</td>
+                  <td className="p-3">Google Ads — отчита дали клик върху наша реклама е довел до запитване</td>
+                  <td className="p-3">Изисква съгласие, до 90 дни</td>
+                </tr>
               </tbody>
             </table>
 
             <p>
-              <code>NEXT_LOCALE</code> запомня избрания от вас език и се
-              поставя само след като сами изберете език чрез превключвателя.{" "}
-              <code>cookie-consent</code> запомня само избора ви на банера за
+              <code>NEXT_LOCALE</code> запомня езика, на който разглеждате
+              сайта, и се поставя при отварянето му.{" "}
+              <code>cookie-consent-v2</code> запомня само избора ви на банера за
               бисквитки по-долу. И двете са <strong>строго необходими</strong>{" "}
               за работата на функция, която сте заявили изрично, и не
               изискват предварително съгласие.
@@ -94,7 +99,11 @@ export default async function CookiesPolicyPage({
               статистика на посещенията (кои страници се разглеждат, откъде
               идват посетителите). Бисквитките на Google Analytics се
               поставят <strong>само след като изрично се съгласите</strong>{" "}
-              чрез банера, който се показва при първо посещение.
+              чрез банера, който се показва при първо посещение. Със същото
+              съгласие разрешавате и бисквитките на{" "}
+              <strong>Google Ads</strong>, с които измерваме резултатите от
+              рекламите си и които Google може да използва за
+              персонализиране на реклами.
             </p>
 
             <p>
@@ -138,8 +147,8 @@ export default async function CookiesPolicyPage({
                   <td className="p-3">Strictly necessary, session-only</td>
                 </tr>
                 <tr>
-                  <td className="p-3 font-mono text-xs">cookie-consent</td>
-                  <td className="p-3">Remembers your choice for/against analytics cookies, so we don't ask again</td>
+                  <td className="p-3 font-mono text-xs">cookie-consent-v2</td>
+                  <td className="p-3">Remembers your choice for/against analytics and advertising cookies, so we don't ask again</td>
                   <td className="p-3">Strictly necessary, up to 12 months</td>
                 </tr>
                 <tr>
@@ -147,13 +156,17 @@ export default async function CookiesPolicyPage({
                   <td className="p-3">Google Analytics — anonymized visit statistics (which pages, where visitors come from)</td>
                   <td className="p-3">Requires consent, up to 24 months</td>
                 </tr>
+                <tr>
+                  <td className="p-3 font-mono text-xs">_gcl_*</td>
+                  <td className="p-3">Google Ads — measures whether a click on our ad led to an inquiry</td>
+                  <td className="p-3">Requires consent, up to 90 days</td>
+                </tr>
               </tbody>
             </table>
 
             <p>
-              <code>NEXT_LOCALE</code> remembers your language choice and is
-              only set after you actively choose a language via the site's
-              switcher. <code>cookie-consent</code> only remembers your
+              <code>NEXT_LOCALE</code> remembers the language you are viewing
+              the site in and is set when you open it. <code>cookie-consent-v2</code> only remembers your
               choice on the cookie banner below. Both are{" "}
               <strong>strictly necessary</strong> for a feature you
               explicitly requested, and don't require prior consent.
@@ -176,7 +189,9 @@ export default async function CookiesPolicyPage({
               visit statistics (which pages are viewed, where visitors come
               from). Google Analytics cookies are set{" "}
               <strong>only after you explicitly consent</strong> via the
-              banner shown on your first visit.
+              banner shown on your first visit. The same consent also allows{" "}
+              <strong>Google Ads</strong> cookies, which we use to measure
+              our ads and which Google may use to personalise advertising.
             </p>
 
             <p>

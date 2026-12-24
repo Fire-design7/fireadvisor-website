@@ -107,7 +107,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const supabase = getSupabaseAdmin();
-    const { error } = await supabase.from("inquiries").insert({
+    const record = {
       name,
       // The table's email/building_type columns are NOT NULL — an empty
       // string keeps phone-only inquiries storable without a migration.
@@ -118,7 +118,21 @@ export async function POST(request: NextRequest) {
       service_slug: service === NOT_SURE ? null : service,
       message: safeMessage,
       locale: safeLocale,
-    });
+    };
+    const withSource = {
+      ...record,
+      utm: Object.keys(utm).length > 0 ? utm : null,
+      source_page: safeSourcePage ?? null,
+      landing_page: safeLandingPage ?? null,
+    };
+    let { error } = await supabase.from("inquiries").insert(withSource);
+    // PGRST204 / 42703: the attribution columns haven't been added yet (see
+    // supabase/schema.sql). Keep the inquiry itself rather than lose it; the
+    // owner's email carries the ad click ids either way.
+    if (error?.code === "PGRST204" || error?.code === "42703") {
+      console.warn("inquiries table has no attribution columns, storing without them");
+      ({ error } = await supabase.from("inquiries").insert(record));
+    }
     if (error) throw error;
   } catch (err) {
     // The email already went out, so the inquiry reached the owner — a

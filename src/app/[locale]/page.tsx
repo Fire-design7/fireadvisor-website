@@ -10,12 +10,10 @@ import { JsonLd } from "@/components/JsonLd";
 import { WhyUsCard, icons } from "@/components/WhyUsCard";
 import { StatCounter } from "@/components/StatCounter";
 import { SectorQuickMatch } from "@/components/SectorQuickMatch";
-import { TestimonialCard } from "@/components/TestimonialCard";
 import { HeroStatusPanel } from "@/components/HeroStatusPanel";
 import { Link } from "@/i18n/navigation";
 import { services, getMainServices, getOtherServices } from "@/content/services";
 import { sectors } from "@/content/sectors";
-import { testimonials } from "@/content/testimonials";
 import { siteConfig } from "@/content/site-config";
 import { checklist } from "@/content/inspection-checklist";
 import { BulgariaDotMap } from "@/components/BulgariaDotMap";
@@ -548,18 +546,6 @@ export default async function HomePage({
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {sectors.slice(0, 6).map((s) => (
               <SectorCard key={s.slug} sector={s} />
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* Testimonials */}
-      <section className="bg-white py-20">
-        <Container>
-          <SectionHeading title={t("testimonialsTitle")} align="center" />
-          <div className="mt-10 grid gap-6 sm:grid-cols-3">
-            {testimonials.map((testimonial, i) => (
-              <TestimonialCard key={i} testimonial={testimonial} locale={locale} />
             ))}
           </div>
         </Container>

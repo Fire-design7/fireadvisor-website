@@ -120,4 +120,4 @@ Resend е избран вместо Mailgun, защото не изисква к
 - Формата за запитване праща към `src/app/api/inquiries/route.ts`, който пише в Supabase (`supabase/schema.sql`) и праща имейли през Resend (`src/lib/email.ts`)
 - 301 redirect-и от стария сайт (`/about`, `/services`, `/contact`, `/blog-2`, `/archives/:id`) са в `next.config.ts`
 - `src/app/sitemap.ts` и `src/app/robots.ts` генерират SEO файловете автоматично
-- Google Analytics (`src/components/GoogleAnalytics.tsx`) работи с Consent Mode v2: зарежда се винаги, но всичко е „denied“ (без бисквитки) до „Приемам“ в банера (`src/components/CookieConsent.tsx`); изборът се пази в `localStorage` под ключ `cookie-consent`
+- Google Analytics (`src/components/GoogleAnalytics.tsx`) работи с Consent Mode v2: зарежда се винаги, но всичко е „denied“ (без бисквитки) до „Приемам“ в банера (`src/components/CookieConsent.tsx`); изборът се пази в `localStorage` под ключ `cookie-consent-v2`
